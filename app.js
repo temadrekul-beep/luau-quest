@@ -348,13 +348,16 @@ function startLesson(idx) {
     hearts: 5, mistakes: 0, startTime: Date.now(),
     phase: "answer", ctrl: null, code: {}, failCount: {},
   };
+  clearMascots();
   app.innerHTML = `<div class="lesson">
     <div class="lesson-top"><button class="x-btn" id="quitBtn" title="Quit (Esc)">✕</button>
+      <div id="lessonLu" role="img" aria-label="Lu, your lesson companion"></div>
       <div class="progress"><i id="progBar" style="width:0%"></i></div>
       <div class="hearts" id="hearts">❤️ 5</div></div>
     <div class="lesson-body" id="lessonBody"></div>
     <div class="lesson-foot" id="foot"><div class="foot-inner" id="footInner"></div></div>
   </div>`;
+  L.companion = addMascot(document.getElementById("lessonLu"), { bubble: false, onClick: false });
   document.getElementById("quitBtn").onclick = quitLesson;
   document.onkeydown = lessonKeys;
   renderStep();
@@ -417,13 +420,11 @@ function renderFoot(fb) {
     return;
   }
   foot.className = "lesson-foot " + (fb.ok ? "correct" : "wrong");
-  inner.innerHTML = `<div class="feedback"><div class="fb-mascot" id="fbMascot"></div>
+  inner.innerHTML = `<div class="feedback">
     <div><h2>${esc(fb.title)}</h2>${fb.msg ? `<div class="msg">${fb.msg}</div>` : ""}</div></div>
     <button class="btn primary ${fb.ok ? "" : "red"}" id="mainBtn">${fb.button || "CONTINUE"}</button>`;
   document.getElementById("mainBtn").onclick = fb.onButton || nextStep;
-  clearMascots();
-  const mv = addMascot(document.getElementById("fbMascot"), { size: 92, bubble: false, onClick: false });
-  mv.react(fb.ok ? "correct" : "wrong");
+  L.companion.react(fb.ok ? "correct" : "wrong");
 }
 
 const PRAISE = ["Nice!", "Great job!", "Correct!", "Awesome!", "You got it!", "Excellent!"];

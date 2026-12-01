@@ -502,8 +502,8 @@ button { font-family: inherit; }
 
 .stat-chip.coins { color: #e0a100; }
 
-/* mascot in the lesson feedback bar */
-.fb-mascot { width: 92px; flex: none; margin: -30px 0 -16px; }
+/* Lu stays beside the progress bar throughout the lesson. */
+#lessonLu { --msize: 76px; flex: none; margin: 0; pointer-events: none; }
 .feedback h2 { font-size: 22px; }
 
 /* ---------- Shop ---------- */
@@ -583,7 +583,7 @@ button { font-family: inherit; }
   .side-col .mascot-card { grid-row: auto; }
   .unit-banner { flex-direction: column; align-items: flex-start; }
   .feedback .msg { font-size: 14px; }
-  .fb-mascot { width: 64px; }
+  #lessonLu { --msize: 50px; }
   .result-boxes { flex-wrap: wrap; justify-content: center; }
   .center-screen .btn { min-width: 200px; }
 }
