@@ -160,12 +160,20 @@ const MASCOT = (() => {
       <path d="M-7 -21v4M-2 -21v4M3 -21v4M8 -21v4" stroke="#2f8a1c" stroke-width="1"/></g>
     </g>`,
     papers: () => `<g>
-      <rect x="-10" y="-14" width="20" height="14" rx="1.6" fill="#b8834a"/><path d="M-10 -14 h20 l-3 -4 h-14 Z" fill="#f3ead6"/>
-      <text x="0" y="-5" font-size="3.6" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial" font-weight="900">PAPERS</text>
+      <path d="M-14 -16 h28 l-2 -3 h-24 Z" fill="#e9dcc0"/>
+      <rect x="-14" y="-16" width="28" height="16" rx="1.4" fill="#c4975a"/>
+      <rect x="-14" y="-16" width="28" height="2.6" fill="#a87b42"/>
+      <text x="0" y="-6.4" font-size="8" text-anchor="middle" fill="#3b2412" font-family="Georgia,serif" font-weight="900" letter-spacing=".5">RAW</text>
+      <text x="0" y="-2" font-size="2.3" text-anchor="middle" fill="#3b2412" font-family="Arial" font-weight="700">KING SIZE SLIM</text>
     </g>`,
-    leaf: () => `<g transform="rotate(-20)">
-      <path d="M0 0 Q-14 -18 0 -42 Q14 -18 0 0 Z" fill="#5a3a1e"/>
-      <path d="M0 -2 V-38 M0 -12 L-6 -18 M0 -12 L6 -18 M0 -22 L-6 -28 M0 -22 L6 -28" stroke="#7a5230" stroke-width="1.1" fill="none"/>
+    leaf: () => `<g>
+      <path d="M-4 -30 Q-6 -40 -1 -44 Q2 -36 1 -30 Z M2 -30 Q4 -41 9 -42 Q8 -34 5 -30 Z" fill="#5a3a1e"/>
+      <path d="M-12 -30 H12 L11 0 H-11 Z" fill="#6b4423"/>
+      <path d="M-12 -30 H12 L11 -24 H-11 Z" fill="#4e3018"/>
+      <path d="M-9 -20 H9 V-8 H-9 Z" fill="#c9a24a"/>
+      <text x="0" y="-15.6" font-size="3.4" text-anchor="middle" fill="#3b2412" font-family="Georgia,serif" font-weight="700">BACKWOODS</text>
+      <text x="0" y="-10.6" font-size="2.4" text-anchor="middle" fill="#3b2412" font-family="Arial" font-weight="700">5 CIGARS</text>
+      <path d="M-11 -3 H11" stroke="#4e3018" stroke-width="1"/>
     </g>`,
     sheet: (o = {}) => `<g>
       <rect x="-16" y="-6" width="32" height="8" rx="1" fill="${o.leaf ? "#5a3a1e" : "#f3ead6"}"/>
@@ -312,8 +320,8 @@ const MASCOT = (() => {
     { id: "finger", name: "Big W foam finger", slot: "hand", price: 60, action: "wave" },
     // stash (tools used by actions)
     { id: "grinder", name: "Grinder", slot: "stash", price: 60, desc: "Needed to roll up buds" },
-    { id: "papers", name: "Rolling papers", slot: "stash", price: 25, desc: "Roll joints" },
-    { id: "leaf", name: "Tobacco leaf", slot: "stash", price: 45, desc: "Roll blunts" },
+    { id: "papers", name: "RAW King Size Slim", slot: "stash", price: 25, desc: "Rolling papers for joints" },
+    { id: "leaf", name: "Backwoods pack", slot: "stash", price: 45, desc: "Leaves for rolling blunts" },
     { id: "lighter", name: "Lighter", slot: "stash", price: 0, desc: "On the house", free: true },
   ];
   const ITEM = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
@@ -348,18 +356,18 @@ const MASCOT = (() => {
   P.yn = {
     name: "YN", price: 150, desc: "2026 Chicago drill lingo. Moves like a lil steppa.",
     greet: ["Wsg gang 🔥 we finna code or what", "Lil bro back on the block, ong let's get it", "On foenem we learnin Luau today, no cap", "Sit down brodie, it's time to cook sum", "Ayo gang, lock in, we outside in Studio"],
-    correct: ["BRO COOKED 🔥🔥", "On foenem that was clean", "Ong you different fr", "Type shit, keep spinnin that code", "That's a whole W, no cap", "Big steppa move right there", "You bodied that, gang"],
-    wrong: ["Nah bro you tweakin 💀", "Gang what was THAT ☠️", "Lil bro fumbled, run it back", "That code an opp fr, try again", "You goofy for that one, lock in", "Bro got caught lackin 😭"],
-    complete: ["Lesson BODIED. We outside 🏆", "That's how we drill the code, gang", "Another one in the bag, no cap", "Big steppa energy, lesson done ✅", "You movin like a OG coder now fr"],
-    poke: ["Stop pokin me bro I'm finna crash out", "Why you on my line fr", "Bro think he slick 😂", "I'm chillin, you should be codin tho", "Keep it pushin lil bro"],
+    correct: ["BRO COOKED 🔥🔥", "On foenem that was clean", "Ong you different fr", "Type shit, keep spinnin that code", "That's a whole W, no cap", "Big steppa move right there", "You bodied that, gang", "On foenem you locked in", "Foe fonem that was clean"],
+    wrong: ["Nah bro you tweakin 💀", "Gang what was THAT ☠️", "Lil bro fumbled, run it back", "That code an opp fr, try again", "You goofy for that one, lock in", "Bro got caught lackin 😭", "That code BOGUS fr", "Bro this answer buns 😭", "Ion wanna crash out but bro…"],
+    complete: ["Lesson BODIED. We outside 🏆", "That's how we drill the code, gang", "Another one in the bag, no cap", "Big steppa energy, lesson done ✅", "You movin like a OG coder now fr", "On foenem grave that lesson done"],
+    poke: ["Stop pokin me bro I'm finna crash out", "Why you on my line fr", "Bro think he slick 😂", "I'm chillin, you should be codin tho", "Keep it pushin lil bro", "Bro tweakin fr, chill", "That's bogus bro 😒"],
     buy: ["Drip check ✅ ong", "Bro got me lookin like a whole problem", "Now THAT'S hard, preciate you gang", "Ain't no way I'm this fly 😤"],
-    broke: ["Bro is BROKE broke 💀 go run some lessons", "You ain't got the bread for that lil bro", "Pockets lookin real light gang", "Nah, grind them lessons first"],
+    broke: ["Bro is BROKE broke 💀 go run some lessons", "You ain't got the bread for that lil bro", "Pockets lookin real light gang", "Nah, grind them lessons first", "Pockets buns rn, lessons first"],
     smoke: ["*cough cough* ...that's GAS bro 💨", "On foenem this pack loud", "Ion feel nun... wait nvm 😵‍💫", "This that exotic, no cap", "Bro I can taste the colors"],
     vape: ["Rip that dispo gang 💨", "Clouds on clouds fr", "Hittin different, ong", "Bro I'm in the sky rn"],
     roll: ["Watch me roll tighter than ya code 😤", "Breakin it down, hold on gang", "Finna twist one up"],
     sip: ["Pour up, drank 🍇", "Lean got me movin slow, code still fast tho", "Two cups, double the vision 💜", "I'm leanin bro, don't rush me"],
     pour: ["Pourin a four, hold on gang 🍇", "Wock and Sprite, the classic"],
-    flex: ["Stay strapped, stay codin 😤", "Bugs better duck fr", "Glizzy on me, errors on smoke"],
+    flex: ["Stay strapped, stay codin 😤", "Bugs better duck fr", "Glizzy on me, errors on smoke", "Pole on me, bugs better run", "Stick got a button on it, no cap 😤", "Foenem keep a stick for the opps (the bugs)"],
     rain: ["Make it rain on these bugs 💸", "Money long like my scripts"], chug: ["AYO I can hear the matrix"], generic: ["Gang gang"],
   };
   P.nerdy = {
