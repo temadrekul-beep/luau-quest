@@ -12,7 +12,7 @@ const LuauRuntime = (() => {
   let preludeText = null;
 
   function startWorker() {
-    worker = new Worker("luau-worker.js");
+    worker = new Worker("luau-worker.js?v=check-2");
     worker.onmessage = (e) => {
       const p = pending.get(e.data.id);
       if (!p) return;
@@ -138,7 +138,7 @@ else
 end
 `;
 
-  async function runCode(code, check = "", watch = "", setup = "") {
+  async function runCode(code, check = "", watch = "", setup = "", retryMissingResult = true) {
     code = (code || "").replace(/\r\n/g, "\n");
     const userLines = code.split("\n").length;
     const user = code + (check ? "\n" + check : "");
@@ -153,7 +153,7 @@ end
         const kind = raw[1], text = raw.slice(3).replace(/\x03/g, "\n");
         if (kind === "W") result.output.push({ kind: "warn", text });
         else if (kind === "K") result.gameTime = parseFloat(text) || 0;
-        else final = [kind, text];
+        else if (["P", "C", "E", "F", "T", "X"].includes(kind)) final = [kind, text];
       } else if (raw !== "" || result.output.length) result.output.push({ kind: "print", text: raw });
     }
     while (result.output.length && result.output[result.output.length - 1].kind === "print" && result.output[result.output.length - 1].text === "") result.output.pop();
@@ -167,7 +167,12 @@ end
       const c = se || cleanError(r.err, map);
       Object.assign(result, { status: "error", message: c.msg, line: c.line, hint: hintFor(se ? se.raw : r.err) });
     } else if (!final) {
-      Object.assign(result, { status: "error", message: "The code stopped unexpectedly." });
+      if (retryMissingResult) {
+        // Recreate an idle worker without interrupting other queued requests.
+        if (worker && pending.size === 0) { worker.terminate(); worker = null; }
+        return runCode(code, check, watch, setup, false);
+      }
+      Object.assign(result, { status: "ungraded", message: "The checker returned no result. Your answer is still in the editor. Press CHECK to retry." });
     } else {
       const [kind, text] = final;
       if (kind === "P") result.status = hasCheck ? "passed" : "ok";

@@ -799,6 +799,10 @@ function stepCode(step, stage) {
     check: async () => {
       const res = await run(true);
       if (!res) return { pending: true };
+      if (res.status === "ungraded" || (res.status === "error" && res.message === "The code stopped unexpectedly.")) {
+        cons.textContent = "The checker returned no result. Your answer is still in the editor. Press CHECK to retry.";
+        return { pending: true };
+      }
       const hasCheck = !!(step.check || step.watch);
       if (res.status === "passed" || (!hasCheck && res.status === "ok")) return { ok: true, msg: step.success ? md(step.success).replace(/^<p>|<\/p>$/g, "") : "Your code works!" };
       L.failCount[key]++;

@@ -2,8 +2,10 @@
 // the page just terminates this worker). Uses the official Luau web build, with its
 // WebAssembly split into vendor/luau.wasm.
 let lines = [];
-console.log = (...a) => { lines.push(a.join(" ")); };
-self.Module = { onRuntimeInitialized() { ready(); } };
+self.Module = {
+  print(line) { lines.push(line); },
+  onRuntimeInitialized() { ready(); }
+};
 let readyResolve;
 const isReady = new Promise((r) => (readyResolve = r));
 function ready() { readyResolve(); }
